@@ -1,0 +1,134 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = '京橋内科医院 | 東京・京橋の内科',
+  description = '健診・人間ドックで指摘を受けた方へ。数値の奥にある背景を、あなたと一緒に考える内科診療を行っています。京橋駅・東京駅すぐ。',
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <link rel="icon" type="image/png" href="/kmc-renewal-202605/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/kmc-renewal-202605/images/favicon.png" />
+
+    <!-- Google Fonts: Noto Sans JP / Noto Serif JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="inner">
+        <a href="/kmc-renewal-202605/" class="site-title">
+          <img
+            src="/kmc-renewal-202605/images/logo_mini-1.png"
+            alt="京橋内科医院"
+            class="site-logo"
+            width="240"
+            height="60"
+          />
+          <span class="site-title-text">
+            <small>KYOBASHI MEDICAL CLINIC</small>
+            京橋内科医院
+          </span>
+        </a>
+        <div class="header-info">
+          <div class="header-address">
+            〒104-0031 東京都中央区京橋 2-8-21<br />
+            昭和ビル別館 4F
+          </div>
+          <a href="tel:03-3567-8311" class="header-tel">TEL: 03-3567-8311</a>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <ul class="nav-links">
+          <li><a href="/kmc-renewal-202605/">ホーム</a></li>
+          <li><a href="/kmc-renewal-202605/about/">医院紹介</a></li>
+          <li><a href="/kmc-renewal-202605/services/">診療内容</a></li>
+          <li><a href="/kmc-renewal-202605/visit/">来院案内</a></li>
+          <li><a href="/kmc-renewal-202605/access/">アクセス</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="inner">
+        <div class="footer-info">
+          <p class="footer-address">
+            〒104-0031<br />
+            <a href="https://maps.app.goo.gl/NF3RKk3aTCTMRBB19" target="_blank" rel="noopener">東京都中央区京橋2-8-21</a><br />
+            昭和ビル別館 4F<br />
+            <a href="tel:03-3567-8311">TEL: 03-3567-8311</a>
+          </p>
+          <p class="footer-access">
+            東京メトロ銀座線　京橋駅　6番、7番出口より徒歩1分<br />
+            ＪＲ各線　東京駅　八重洲南口より徒歩5分<br />
+            都営地下鉄浅草線　宝町駅　Ａ5番、Ａ6番、Ａ7番出口より徒歩3分
+          </p>
+          <p class="footer-reservation">
+            ■ 予約について<br />
+            予約制ではありませんが、検査予定などある方には、<br />
+            次回の予約（優先予約）のお取り扱いをいたします。
+          </p>
+        </div>
+        <div>
+          <h4>診療時間</h4>
+          <table class="footer-hours">
+            <thead>
+              <tr>
+                <th>診療時間</th>
+                <th>月</th><th>火</th><th>水</th><th>木</th><th>金</th>
+                <th class="weekend">土</th><th class="weekend">日</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>9:30－13:00</th>
+                <td>○</td><td>○</td><td>○</td><td>○</td><td>○</td>
+                <td class="off">／</td><td class="off">／</td>
+              </tr>
+              <tr>
+                <th>14:30－18:30</th>
+                <td>○</td><td>○</td><td>○</td><td>○</td><td>○</td>
+                <td class="off">／</td><td class="off">／</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="footer-hours-note">
+            診療受付開始時間は診療時間の10分前からです。<br />
+            ※ 休診日：土日祝日
+          </div>
+        </div>
+      </div>
+      <div class="site-copyright">
+        <a href="/kmc-renewal-202605/privacy/">プライバシーポリシー</a>
+        <span class="sep">|</span>
+        &copy; {new Date().getFullYear()} 京橋内科医院
+      </div>
+    </footer>
+
+    <div class="fixed-cta">
+      <a href="tel:03-3567-8311" class="btn btn-primary">お電話：03-3567-8311</a>
+    </div>
+  </body>
+</html>
